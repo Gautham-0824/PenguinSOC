@@ -1,0 +1,160 @@
+.dashboard-container {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* SECTION A: METRIC CARDS ROW */
+.metrics-row {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+}
+
+.metric-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: 6px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 140px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Very subtle gradients as requested */
+.metric-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent);
+}
+
+.metric-label {
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-secondary);
+}
+
+.metric-value {
+  font-size: 40px;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1;
+  margin: 12px 0 8px 0;
+}
+
+.metric-sub {
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--text-muted);
+}
+
+.metric-sub.trend-up { color: var(--high-orange); }
+.metric-sub.trend-down { color: var(--brand-green); }
+
+/* Card-specific overrides */
+.card-critical {
+  border-color: rgba(255, 59, 59, 0.3);
+  box-shadow: 0 0 12px var(--critical-red-glow);
+}
+
+.card-critical .metric-value {
+  color: var(--critical-red);
+}
+
+.pulsing-dot {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--critical-red);
+  box-shadow: 0 0 8px var(--critical-red);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { opacity: 1; filter: drop-shadow(0 0 4px var(--critical-red)); }
+  50% { opacity: 0.5; filter: drop-shadow(0 0 2px var(--critical-red)); }
+  100% { opacity: 1; filter: drop-shadow(0 0 4px var(--critical-red)); }
+}
+
+.metric-score {
+  color: var(--brand-green);
+}
+
+.pipeline-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pipeline-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.pipeline-item .dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+.pipeline-item.healthy .dot {
+  background-color: var(--brand-green);
+  box-shadow: 0 0 4px rgba(0, 255, 136, 0.5);
+}
+
+/* SECTION B: TWO COLUMN MAIN VIEW */
+.main-view {
+  display: grid;
+  grid-template-columns: 62% calc(38% - 24px); /* Leaving some gap calculation */
+  gap: 24px;
+}
+
+.left-column {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.right-column {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  max-height: calc(100vh - 280px);
+  overflow-y: auto;
+  padding-right: 8px; /* For scrollbar */
+}
+
+/* Custom minimal scrollbar for right column */
+.right-column::-webkit-scrollbar {
+  width: 4px;
+}
+
+/* SECTION C: ANALYTICS STRIP */
+.analytics-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  height: 300px; /* Base height for charts */
+}
+
+.analytics-panel {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-card);
+  border-radius: 6px;
+  padding: 20px;
+}
