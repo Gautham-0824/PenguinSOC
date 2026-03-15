@@ -1,0 +1,51 @@
+- .gitignore
+- eslint.config.js
+- index.html
+- package-lock.json
+- package.json
+- public
+  - favicon.svg
+  - icons.svg
+- README.md
+- src
+  - Animations.css
+  - App.css
+  - App.tsx
+  - assets
+    - hero.png
+    - react.svg
+    - vite.svg
+  - components
+    - AlertDrawer.css
+    - AlertDrawer.tsx
+    - Dashboard
+      - AlertTable.css
+      - AlertTable.tsx
+      - AnalyticsStrip.css
+      - AnalyticsStrip.tsx
+      - MetricCards.tsx
+      - ThreatPanel.css
+      - ThreatPanel.tsx
+    - Sidebar.css
+    - Sidebar.tsx
+    - Topbar.css
+    - Topbar.tsx
+  - index.css
+  - main.tsx
+  - pages
+    - Alerts.css
+    - Alerts.tsx
+    - Dashboard.css
+    - Dashboard.tsx
+    - Incidents.css
+    - Incidents.tsx
+    - LogIngestion.css
+    - LogIngestion.tsx
+    - Playbooks.css
+    - Playbooks.tsx
+    - Settings.css
+    - Settings.tsx
+- tsconfig.app.json
+- tsconfig.json
+- tsconfig.node.json
+- vite.config.ts
